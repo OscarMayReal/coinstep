@@ -36,6 +36,11 @@ export default function MainLayout() {
                     </MdDrawer.Section>
                     <MdDrawer.Section title="Social">
                         <MdDrawer.Item label="Friends" icon="account-group" onPress={() => navigation.navigate("friends")} active={state.index === 2} />
+                        <MdDrawer.Item label="Leaderboards" icon="text" onPress={() => navigation.navigate("leaderboards")} active={state.index === 3} />
+                    </MdDrawer.Section>
+                    <MdDrawer.Section title="App">
+                        <MdDrawer.Item label="About" icon="information-outline" onPress={() => navigation.navigate("about")} active={state.index === 4} />
+                        <MdDrawer.Item label="Settings" icon="cog" onPress={() => navigation.navigate("settings")} active={state.index === 5} />
                     </MdDrawer.Section>
                 </>
             )
@@ -64,6 +69,9 @@ export default function MainLayout() {
             <Drawer.Screen name="steps" options={{title: "Steps", drawerIcon: ({focused, color, size}) => <MaterialDesignIcons name="shoe-sneaker" size={size} color={color} />}} />
             <Drawer.Screen name="shop" options={{title: "Shop", drawerIcon: ({focused, color, size}) => <MaterialDesignIcons name="store" size={size} color={color} />}} />
             <Drawer.Screen name="friends" options={{title: "Friends", drawerIcon: ({focused, color, size}) => <MaterialDesignIcons name="account-group" size={size} color={color} />}} />
+            <Drawer.Screen name="leaderboards" options={{title: "Leaderboards", drawerIcon: ({focused, color, size}) => <MaterialDesignIcons name="text" size={size} color={color} />}} />
+            <Drawer.Screen name="about" options={{title: "About", drawerIcon: ({focused, color, size}) => <MaterialDesignIcons name="info" size={size} color={color} />}} />
+            <Drawer.Screen name="settings" options={{title: "Settings", drawerIcon: ({focused, color, size}) => <MaterialDesignIcons name="cog" size={size} color={color} />}} />
         </Drawer>
     )
 }

@@ -1,7 +1,7 @@
 import { loggedinUserContext } from "@/app/_layout";
 import { Stack, useRouter } from "expo-router";
 import { useContext, useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { Alert, Text, View } from "react-native";
 import { Appbar, Button, TextInput, useTheme } from "react-native-paper";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { SceneMap, TabBar, TabView } from "react-native-tab-view";
@@ -27,13 +27,12 @@ export default function Index() {
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session) {
         setLoggedInUser(session?.user)
-        router.replace("/main")
       }
     })
     supabase.auth.onAuthStateChange((_event, session) => {
       if (session) {
         setLoggedInUser(session?.user)
-        router.replace("/main")
+        router.replace("/main/steps")
       }
     })
   }, [])
@@ -78,8 +77,12 @@ function SignIn() {
            <TextInput secureTextEntry autoCapitalize="none" style={{backgroundColor: "transparent"}} label="Password" value={password} onChangeText={setPassword} mode="outlined" />
            <Button icon="login" mode="contained" onPress={async () => {
               supabase.auth.signInWithPassword({email, password}).then(({data}) => {
-                setLoggedInUser(data.user)
-                router.replace("/main")
+                if (data.user) {
+                  setLoggedInUser(data.user)
+                  router.replace("/main/steps")
+                } else {
+                  Alert.alert("Error", "Invalid email or password")
+                }
               })
            }}>Sign In</Button>
         </View>
@@ -100,8 +103,12 @@ function SignUp() {
             <TextInput secureTextEntry autoCapitalize="none" style={{backgroundColor: "transparent"}} label="Password" value={password} onChangeText={setPassword} mode="outlined" />
             <Button icon="account-plus" mode="contained" onPress={async () => {
               supabase.auth.signUp({email, password, options: {data: {full_name: name}}}).then(({data}) => {
-                setLoggedInUser(data.user)
-                router.replace("/main")
+                if (data.user) {
+                  setLoggedInUser(data.user)
+                  router.replace("/main/steps")
+                } else {
+                  Alert.alert("Error", "Invalid email or password")
+                }
               })
             }}>Sign Up</Button>
         </View>

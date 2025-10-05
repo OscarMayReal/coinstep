@@ -2,7 +2,9 @@
 
 CoinStep is a mobile app that helps you track your steps and earn coins for every step you take.
 
-Warning: this app was rushed, and has many many many security issues. there is absolutely no security, everything is calculated client side. This must be fixed before it is used for anything important.
+Warning: this app was rushed, and has some slight security issues. nothing serious, but it is not secure.
+
+CoinStep does not track steps by itself, you will need an external step tracking app that connects with Health Connect
 
 ## Features
 
@@ -21,5 +23,5 @@ npm install
 ## Usage
 
 ```bash
-npx expo start
+npx expo run:android
 ```

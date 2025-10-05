@@ -1,4 +1,5 @@
 import { useUserinfo } from "@/lib/coins";
+import { useLeaderboards } from "@/lib/friends";
 import { setStepDayCheckedIn, setStepDaySteps, useCurrentStepDay } from "@/lib/stepdays";
 import { useSteps } from "@/lib/steps";
 import { useRouter } from "expo-router";
@@ -25,7 +26,7 @@ function StepCard() {
     const steps = useSteps();
     const stepDay = useCurrentStepDay();
     useEffect(() => {
-        if (stepDay.stepday && steps.steps && !hasSynced) {
+        if (stepDay.stepday && steps.steps && !hasSynced && stepDay.stepday.steps !== steps.steps) {
             setStepDaySteps(steps.steps, stepDay.stepday.id).then(() => {stepDay.reload(); setHasSynced(true);})
         }
     }, [stepDay.stepday, steps.steps]);
@@ -81,18 +82,23 @@ function CoinsCard() {
 
 function FriendsCard() {
     const router = useRouter();
+    const leaderboards = useLeaderboards();
+    const loggedInUser = useUserinfo();
     return (
         <Card style={{marginBottom: 0, margin: 15}}>
             <Card.Cover source={require("@/assets/illustrations/city.png")} />
             <Card.Title title="Friends" subtitle={"Invite your friends to join"} left={props => <Avatar.Icon icon="account-group" {...props} />} />
             <Card.Content>
                 <View style={{alignItems: "flex-end", flexDirection: "row"}}>
-                    <Text style={{fontSize: 50}}>#1</Text>   
+                    <Text style={{fontSize: 50}}>#{
+                        leaderboards.data?.indexOf(leaderboards.data?.find((friend) => friend.id === loggedInUser.data?.id)) + 1    
+                    }</Text>   
                     <Text style={{fontSize: 20, marginLeft: 10, marginBottom: 5, color: "gray"}}>of your friends</Text>
                 </View>
             </Card.Content>
             <Card.Actions>
-                <Button icon="account-group" onPress={() => {router.push("/main/friends")}}>Go to friends</Button>
+                <Button icon="account-group" onPress={() => {router.push("/main/friends")}}>friends</Button>
+                <Button icon="text" onPress={() => {router.push("/main/leaderboards")}}>leaderboard</Button>
             </Card.Actions>
         </Card>
     )

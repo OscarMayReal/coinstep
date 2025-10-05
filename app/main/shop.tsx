@@ -1,3 +1,4 @@
+import { useUserinfo } from "@/lib/coins";
 import { useRouter } from "expo-router";
 import Drawer from "expo-router/drawer";
 import { ScrollView, View } from "react-native";
@@ -9,6 +10,7 @@ export default function Shop() {
     const safeAreaInsets = useSafeAreaInsets();
     const theme = useTheme();
     const router = useRouter();
+    const {data: userinfo} = useUserinfo();
     return (
         <View>
             <Drawer.Screen options={{title: "Shop", header: ({route, navigation, options}) => {
@@ -20,7 +22,7 @@ export default function Shop() {
                         </View>
                         <Appbar.Header statusBarHeight={0} style={{height: 65}}>
                             <Appbar.Action icon="menu" onPress={() => navigation.openDrawer()} />
-                            <Appbar.Content title={"Shop"} subtitle={"0 coins"} />
+                            <Appbar.Content title={"Shop"} subtitle={(userinfo?.coins || 0) + " coins"} />
                         </Appbar.Header>
                     </>
                 )

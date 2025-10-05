@@ -1,24 +1,13 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Stack } from "expo-router";
+import { createContext, useState } from "react";
+import { PaperProvider } from "react-native-paper";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+export const loggedinUserContext = createContext({
+  loggedInUser: null as any,
+  setLoggedInUser: (user: any) => {}
+});
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+  const [loggedInUser, setLoggedInUser] = useState<any>(null);
+  return <PaperProvider theme={{version: 2}}><loggedinUserContext.Provider value={{loggedInUser, setLoggedInUser}}><Stack screenOptions={{headerShown: false}} /></loggedinUserContext.Provider></PaperProvider>;
 }
